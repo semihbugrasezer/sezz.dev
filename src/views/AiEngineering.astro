@@ -31,11 +31,11 @@ const copy = {
     systems: [
       { category: 'Agent orchestration & reliability', description: 'An agent-driven operating system with persisted task state, deterministic triggers, isolated code changes, independent model review and explicit release authorisation.', demonstrates: ['Agent lifecycle and task orchestration', 'Tool execution boundaries and human approval', 'Crash recovery and auditability'], limitation: 'Active development; do not treat its Stage C design as proof of fully unattended execution.' },
       { category: 'LLM applications & agent-facing tools', description: 'A live product with CLI, local and remote MCP integrations, an API and a rule-based listing audit kept separate from generative operations.', demonstrates: ['MCP and tool schema design', 'LLM-backed product integration', 'Deterministic validation and API contracts'], limitation: 'The backend is not public; the case study is limited to verified client code and documented interfaces.' },
-      { category: 'Supporting work · SSH security engineering', description: 'Not an AI project: a Rust SSH-agent proxy that limits which keys can be forwarded and can bind them to trusted destination host keys. It shows the security habits I apply to AI infrastructure.', demonstrates: ['Threat modelling and least privilege', 'Protocol-level security controls', 'Test-driven handling of failure modes'], limitation: 'Experimental security software. Not independently audited; no claims of complete protection.' },
+      { category: 'Supporting work · SSH security engineering', description: 'Not an AI project: a Rust SSH-agent proxy that limits which keys can be forwarded and can bind them to trusted destination host keys. It shows the security habits I apply to AI infrastructure.', demonstrates: ['Threat modelling and least privilege', 'Protocol-level security controls', 'Test-driven handling of failure modes'], limitation: 'Stable v1.0.0. Not independently audited; no claims of complete protection.' },
     ],
     evidenceH4: 'Engineering evidence', scope: 'Scope:', readCase: 'Read case study', inspect: 'Inspect source',
     codeEyebrow: 'For code reviewers', codeTitle: 'Where to start in the code',
-    codeBody: 'Technical references, reviewed on 3 November 2026. Explore the implementation at pinned source revisions: Acthelm b8b7e77, Seerxo 8c52984 and SigSieve alpha.4 5ea37b7.',
+    codeBody: 'Technical references at pinned source revisions: Acthelm b8b7e77 and Seerxo 8c52984, reviewed on 3 November 2026, and SigSieve v1.0.0 71ae5e9, reviewed on 27 December 2026.',
     code: [
       ['Acthelm', 'Deterministic work detection — no work, no model call', 'app/business_reconciler.py'],
       ['Acthelm', 'Golden evals: “done” without evidence is rejected', 'evals/test_supervisor_evals.py'],
@@ -102,11 +102,11 @@ const copy = {
     systems: [
       { category: 'Ajan orkestrasyonu ve güvenilirlik', description: 'Kalıcı görev durumu, deterministik tetikleyiciler, izole kod değişiklikleri, bağımsız model incelemesi ve açık sürüm onayı olan, ajanlarla çalışan bir işletim sistemi.', demonstrates: ['Ajan yaşam döngüsü ve görev orkestrasyonu', 'Araç çalıştırma sınırları ve insan onayı', 'Çökme sonrası kurtarma ve denetlenebilirlik'], limitation: 'Aktif geliştirmede; Stage C tasarımını tamamen gözetimsiz çalışmanın kanıtı olarak görmeyin.' },
       { category: 'LLM uygulamaları ve ajanlara dönük araçlar', description: 'CLI, yerel ve uzak MCP entegrasyonları, bir API ve üretken işlemlerden ayrı tutulan kural tabanlı bir ilan denetimi olan canlı bir ürün.', demonstrates: ['MCP ve araç şeması tasarımı', 'LLM destekli ürün entegrasyonu', 'Deterministik doğrulama ve API sözleşmeleri'], limitation: 'Backend herkese açık değil; vaka çalışması doğrulanmış istemci kodu ve belgelenmiş arayüzlerle sınırlıdır.' },
-      { category: 'Destekleyici çalışma · SSH güvenlik mühendisliği', description: 'Bir AI projesi değil: hangi anahtarların iletilebileceğini sınırlayan ve bunları güvenilir hedef host anahtarlarına bağlayabilen, Rust ile yazılmış bir SSH agent proxy’si. AI altyapısında uyguladığım güvenlik alışkanlıklarını gösteriyor.', demonstrates: ['Tehdit modelleme ve en az yetki', 'Protokol düzeyinde güvenlik kontrolleri', 'Hata durumlarının test odaklı ele alınması'], limitation: 'Deneysel güvenlik yazılımı. Bağımsız denetimden geçmedi; tam koruma iddiası yoktur.' },
+      { category: 'Destekleyici çalışma · SSH güvenlik mühendisliği', description: 'Bir AI projesi değil: hangi anahtarların iletilebileceğini sınırlayan ve bunları güvenilir hedef host anahtarlarına bağlayabilen, Rust ile yazılmış bir SSH agent proxy’si. AI altyapısında uyguladığım güvenlik alışkanlıklarını gösteriyor.', demonstrates: ['Tehdit modelleme ve en az yetki', 'Protokol düzeyinde güvenlik kontrolleri', 'Hata durumlarının test odaklı ele alınması'], limitation: 'Kararlı v1.0.0 sürümü. Bağımsız denetimden geçmedi; tam koruma iddiası yoktur.' },
     ],
     evidenceH4: 'Mühendislik kanıtı', scope: 'Kapsam:', readCase: 'Vaka çalışmasını oku', inspect: 'Kaynak kodu incele',
     codeEyebrow: 'Kod inceleyenler için', codeTitle: 'Koda nereden başlamalı',
-    codeBody: '3 Kasım 2026’da kontrol edilen teknik referanslar. Uygulamayı sabit kaynak sürümlerinden inceleyebilirsiniz: Acthelm b8b7e77, Seerxo 8c52984 ve SigSieve alpha.4 5ea37b7.',
+    codeBody: 'Sabit kaynak sürümlerine bağlı teknik referanslar: 3 Kasım 2026’da kontrol edilen Acthelm b8b7e77 ve Seerxo 8c52984 ile 27 Aralık 2026’da kontrol edilen SigSieve v1.0.0 71ae5e9.',
     code: [
       ['Acthelm', 'Deterministik iş tespiti — iş yoksa model çağrısı da yok', 'app/business_reconciler.py'],
       ['Acthelm', 'Golden eval’ler: kanıtsız “bitti” reddedilir', 'evals/test_supervisor_evals.py'],
@@ -173,11 +173,11 @@ const copy = {
     systems: [
       { category: 'Agenten-Orchestrierung & Zuverlässigkeit', description: 'Ein agentengesteuertes Betriebssystem mit persistentem Aufgabenzustand, deterministischen Auslösern, isolierten Codeänderungen, unabhängigem Modell-Review und expliziter Release-Freigabe.', demonstrates: ['Agenten-Lebenszyklus und Aufgaben-Orchestrierung', 'Grenzen der Tool-Ausführung und menschliche Freigabe', 'Wiederherstellung nach Abstürzen und Nachvollziehbarkeit'], limitation: 'In aktiver Entwicklung; das Stage-C-Design ist kein Beleg für vollständig unbeaufsichtigte Ausführung.' },
       { category: 'LLM-Anwendungen & Tools für Agenten', description: 'Ein Live-Produkt mit CLI, lokalen und entfernten MCP-Integrationen, einer API und einer regelbasierten Listing-Prüfung, die von generativen Vorgängen getrennt ist.', demonstrates: ['MCP- und Tool-Schema-Design', 'LLM-gestützte Produktintegration', 'Deterministische Validierung und API-Verträge'], limitation: 'Das Backend ist nicht öffentlich; die Fallstudie beschränkt sich auf verifizierten Client-Code und dokumentierte Schnittstellen.' },
-      { category: 'Ergänzende Arbeit · SSH-Sicherheits-Engineering', description: 'Kein KI-Projekt: ein SSH-Agent-Proxy in Rust, der begrenzt, welche Schlüssel weitergeleitet werden, und sie an vertrauenswürdige Ziel-Hostkeys binden kann. Er zeigt die Sicherheitsgewohnheiten, die ich in KI-Infrastruktur einbringe.', demonstrates: ['Bedrohungsmodellierung und minimale Rechte', 'Sicherheitskontrollen auf Protokollebene', 'Testgetriebener Umgang mit Fehlerfällen'], limitation: 'Experimentelle Sicherheitssoftware. Nicht unabhängig auditiert; kein Anspruch auf vollständigen Schutz.' },
+      { category: 'Ergänzende Arbeit · SSH-Sicherheits-Engineering', description: 'Kein KI-Projekt: ein SSH-Agent-Proxy in Rust, der begrenzt, welche Schlüssel weitergeleitet werden, und sie an vertrauenswürdige Ziel-Hostkeys binden kann. Er zeigt die Sicherheitsgewohnheiten, die ich in KI-Infrastruktur einbringe.', demonstrates: ['Bedrohungsmodellierung und minimale Rechte', 'Sicherheitskontrollen auf Protokollebene', 'Testgetriebener Umgang mit Fehlerfällen'], limitation: 'Stabile Version 1.0.0. Nicht unabhängig auditiert; kein Anspruch auf vollständigen Schutz.' },
     ],
     evidenceH4: 'Engineering-Belege', scope: 'Umfang:', readCase: 'Fallstudie lesen', inspect: 'Quellcode ansehen',
     codeEyebrow: 'Für Code-Reviewer', codeTitle: 'Wo man im Code anfängt',
-    codeBody: 'Technische Referenzen, geprüft am 3. November 2026. Die Implementierung ist an feste Quellstände gebunden: Acthelm b8b7e77, Seerxo 8c52984 und SigSieve alpha.4 5ea37b7.',
+    codeBody: 'Technische Referenzen mit festen Quellständen: Acthelm b8b7e77 und Seerxo 8c52984, geprüft am 3. November 2026, sowie SigSieve v1.0.0 71ae5e9, geprüft am 27. Dezember 2026.',
     code: [
       ['Acthelm', 'Deterministische Arbeitserkennung — keine Arbeit, kein Modellaufruf', 'app/business_reconciler.py'],
       ['Acthelm', 'Golden Evals: „erledigt“ ohne Beleg wird abgelehnt', 'evals/test_supervisor_evals.py'],
@@ -230,7 +230,7 @@ const copy = {
 const c = copy[lang];
 const OS = 'https://github.com/Seerxo/Acthelm/blob/b8b7e770c4508f2e2f9f86f08bb43b6e82528b16/';
 const SX = 'https://github.com/semihbugrasezer/seerxo/blob/8c529841efc37ebb999500bd1b7e5bbfaba9e985/';
-const SS = 'https://github.com/semihbugrasezer/sigsieve/blob/5ea37b73ce7ed5dd33f3ac405c3ae4ad4da68751/';
+const SS = 'https://github.com/semihbugrasezer/sigsieve/blob/71ae5e95e666eeb3cb1b94b25ba6b0b8571eca35/';
 const codeBase: Record<string, string> = { 'Acthelm': OS, Seerxo: SX, SigSieve: SS };
 const evHref = (path: string) => (path.startsWith('sx:') ? SX + path.slice(3) : OS + path);
 const statusLabel = { ci: c.stCI, partial: c.stPartial, planned: c.stPlanned } as Record<string, string>;

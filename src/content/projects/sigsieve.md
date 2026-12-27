@@ -5,12 +5,12 @@ order: 2
 featured: true
 disciplines: [Security & Tools, Applied Research]
 stack: [Rust, SSH agent protocol, OpenSSH session-bind, Ed25519, ECDSA P-256/384/521, proptest, cargo-fuzz, GitHub Actions]
-status: Experimental pre-release (v0.1.0-alpha.4) · not independently audited
+status: Stable release (v1.0.0) · not independently audited
 problem: When you forward an SSH agent, any process on the remote host that can reach the socket can ask for signatures with every key in that agent. Hardware-backed keys cannot be stolen, but they can still be used.
 repo: https://github.com/semihbugrasezer/sigsieve
-measured: 2026-11-03
+measured: 2026-12-27
 facts:
-  - Published alpha.4 source is pinned to commit 5ea37b7
+  - v1.0.0 published on 2026-11-09 from commit 71ae5e9
   - Prebuilt archives for macOS arm64 and Linux x86_64, with checksums and provenance
   - macOS Homebrew tap builds the release from source; Linux arm64 is source-only
   - Four fuzz targets; real OpenSSH integration in CI
@@ -21,12 +21,12 @@ l10n:
     demonstrates: ["Tehdit modelleme ve en az yetki", "Protokol düzeyinde Rust sistem programlama", "Fuzzing, property ve uçtan uca testler"]
     summary: "Rust ile yazılmış yerel bir SSH agent proxy'si. Uzak sunuculara yalnızca izin listesindeki kimlikleri iletir ve isteğe bağlı olarak her anahtarı doğrulanmış hedef host anahtarlarına bağlayabilir. İmzalama, Secretive'in tuttuğu Secure Enclave anahtarları dahil, mevcut agent'ınızda kalır."
     problem: "SSH agent'ınızı ilettiğinizde, uzak sunucuda sokete erişebilen her süreç agent'taki her anahtarla imza isteyebilir. Donanım destekli anahtarlar çalınamaz, ama yine de kullanılabilirler."
-    status: "Deneysel ön sürüm (v0.1.0-alpha.4) · bağımsız denetimden geçmedi"
+    status: "Kararlı sürüm (v1.0.0) · bağımsız denetimden geçmedi"
   de:
     demonstrates: ["Bedrohungsmodellierung und minimale Rechte", "Rust-Systemprogrammierung auf Protokollebene", "Fuzzing, Property- und End-to-End-Tests"]
     summary: "Ein lokaler SSH-Agent-Proxy in Rust, der nur freigegebene Identitäten an entfernte Hosts weiterreicht und jeden Schlüssel optional an verifizierte Ziel-Hostkeys binden kann. Signiert wird weiterhin im vorhandenen Agent – auch mit Secure-Enclave-Schlüsseln aus Secretive."
     problem: "Wer seinen SSH-Agent weiterleitet, erlaubt jedem Prozess auf dem entfernten Host, der den Socket erreicht, Signaturen mit jedem Schlüssel im Agent anzufordern. Hardware-gestützte Schlüssel lassen sich nicht stehlen – benutzen lassen sie sich trotzdem."
-    status: "Experimentelle Vorabversion (v0.1.0-alpha.4) · nicht unabhängig auditiert"
+    status: "Stabile Version (v1.0.0) · nicht unabhängig auditiert"
 ---
 
 ## Overview
@@ -37,15 +37,15 @@ fingerprint are visible through it, and only those can be asked to sign. Private
 SigSieve forwards authorised requests byte-for-byte to the upstream agent, which still does the
 signing (and, for Secretive, still owns the Touch ID prompt).
 
-> **Status.** Experimental security software. Not independently audited. The reviews so far were
+> **Status.** Stable release, v1.0.0. Not independently audited. The reviews so far were
 > internal, AI-assisted reviews run in separate contexts — not an external audit.
 
 ## Current release and installation
 
-The published experimental release is **v0.1.0-alpha.4**, pinned to source commit
-[`5ea37b7`](https://github.com/semihbugrasezer/sigsieve/commit/5ea37b73ce7ed5dd33f3ac405c3ae4ad4da68751).
+The current release is **v1.0.0**, published on 9 November 2026 from source commit
+[`71ae5e9`](https://github.com/semihbugrasezer/sigsieve/commit/71ae5e95e666eeb3cb1b94b25ba6b0b8571eca35).
 Prebuilt archives cover macOS Apple Silicon and Linux x86_64 (Ubuntu 24.04 / glibc 2.39 baseline).
-The [installation guide](https://github.com/semihbugrasezer/sigsieve/blob/5ea37b73ce7ed5dd33f3ac405c3ae4ad4da68751/docs/INSTALL.md)
+The [installation guide](https://github.com/semihbugrasezer/sigsieve/blob/9ee09f13a37e8efd05fc91a2973850556bdc4768/docs/INSTALL.md)
 checks archive checksums, a separately pinned SHA-256 digest and GitHub build provenance.
 
 On macOS, the [Homebrew tap](https://github.com/semihbugrasezer/homebrew-sigsieve) provides a source build:
@@ -56,7 +56,7 @@ brew install semihbugrasezer/sigsieve/sigsieve
 
 The tap verifies the source archive checksum; that is separate from prebuilt-binary provenance.
 It has been tested on Apple Silicon only. Linux arm64 is CI-tested and source-only.
-The [synthetic-key quickstart](https://github.com/semihbugrasezer/sigsieve/blob/5ea37b73ce7ed5dd33f3ac405c3ae4ad4da68751/docs/QUICKSTART.md)
+The [synthetic-key quickstart](https://github.com/semihbugrasezer/sigsieve/blob/9ee09f13a37e8efd05fc91a2973850556bdc4768/docs/QUICKSTART.md)
 lets developers try the workflow without their own agent or remote hosts.
 
 ## The problem
@@ -161,7 +161,7 @@ need to support destination constraints.
 
 ## Difficult problems (from the findings register)
 
-Every finding is recorded with its fix in [`docs/FINDINGS.md`](https://github.com/semihbugrasezer/sigsieve/blob/5ea37b73ce7ed5dd33f3ac405c3ae4ad4da68751/docs/FINDINGS.md). Three of the
+Every finding is recorded with its fix in [`docs/FINDINGS.md`](https://github.com/semihbugrasezer/sigsieve/blob/71ae5e95e666eeb3cb1b94b25ba6b0b8571eca35/docs/FINDINGS.md). Three of the
 documented findings show where the hard part actually was — not the agent protocol, but the SSH
 client configuration around it:
 
@@ -195,37 +195,39 @@ with hostile modes, CLI tests on the real binary, tests against real OpenSSH too
 tests that start a throwaway `sshd`. Four cargo-fuzz targets (`requests`, `session_bind`,
 `key_blob`, `upstream_reply`) run under libFuzzer with AddressSanitizer.
 
-- **Alpha.4 candidate CI:** Rust tests and real OpenSSH integration, including platform-specific
-  checks, are recorded in the [candidate run](https://github.com/semihbugrasezer/sigsieve/actions/runs/41519403249).
-- **Linux cross-user restriction:** a [separate run](https://github.com/semihbugrasezer/sigsieve/actions/runs/41519403122)
-  exercises peer credentials and its negative test. It does not establish macOS cross-user behavior.
-- **Alpha.4 fuzz campaign:** four targets, one hour each, with 287,516,615 reported executions and
-  no reported crash in the [recorded campaign](https://github.com/semihbugrasezer/sigsieve/actions/runs/41527783557).
+- **Release CI:** Rust tests and real OpenSSH integration on macOS arm64 and on Linux x86_64 and
+  arm64 are recorded in the [release-commit run](https://github.com/semihbugrasezer/sigsieve/actions/runs/42227739778).
+- **Cross-user restriction:** a [separate run](https://github.com/semihbugrasezer/sigsieve/actions/runs/42638071593)
+  exercises peer credentials and the negative test on Linux and on one GitHub-hosted macOS image. It
+  used a build from `main` with the same runtime source, not the released binary.
+- **Fuzz campaign:** four targets, one hour each, with 392,384,646 reported executions and no
+  reported crash in the [recorded campaign](https://github.com/semihbugrasezer/sigsieve/actions/runs/42231052710).
   This is not proof of the absence of vulnerabilities.
-- **Distribution:** the [release build](https://github.com/semihbugrasezer/sigsieve/actions/runs/41538765784)
+- **Distribution:** the [release build](https://github.com/semihbugrasezer/sigsieve/actions/runs/42286504497)
   publishes archives, SHA-256 checksums, CycloneDX SBOMs and provenance attestations;
-  [Linux release verification](https://github.com/semihbugrasezer/sigsieve/actions/runs/41540423408)
+  [Linux release verification](https://github.com/semihbugrasezer/sigsieve/actions/runs/42291132708)
   is recorded separately.
 
-These are the project's published evidence records, not tests rerun for this portfolio update.
-They apply to release commit `5ea37b7`, not every later commit on `main`.
+These are the project's [published evidence records](https://github.com/semihbugrasezer/sigsieve/blob/9ee09f13a37e8efd05fc91a2973850556bdc4768/docs/TESTING.md),
+not tests rerun for this portfolio update. They apply to release commit `71ae5e9` unless stated
+otherwise, not to every later commit on `main`.
 
 ## Engineering evidence
 
-Source links below point at the alpha.4 release commit `5ea37b7`.
+Source links below point at the v1.0.0 release commit `71ae5e9`.
 
 | What | Where |
 | --- | --- |
-| The only request dispatcher | [`src/proxy.rs`](https://github.com/semihbugrasezer/sigsieve/blob/5ea37b73ce7ed5dd33f3ac405c3ae4ad4da68751/src/proxy.rs) |
-| Bounds-checked protocol parsing | [`src/protocol.rs`](https://github.com/semihbugrasezer/sigsieve/blob/5ea37b73ce7ed5dd33f3ac405c3ae4ad4da68751/src/protocol.rs) |
-| Destination binding verification | [`src/binding.rs`](https://github.com/semihbugrasezer/sigsieve/blob/5ea37b73ce7ed5dd33f3ac405c3ae4ad4da68751/src/binding.rs) |
-| All `unsafe` code, in one module | [`src/socket.rs`](https://github.com/semihbugrasezer/sigsieve/blob/5ea37b73ce7ed5dd33f3ac405c3ae4ad4da68751/src/socket.rs) |
-| Threat model and security invariants | [`THREAT_MODEL.md`](https://github.com/semihbugrasezer/sigsieve/blob/5ea37b73ce7ed5dd33f3ac405c3ae4ad4da68751/docs/THREAT_MODEL.md), [`SECURITY_MODEL.md`](https://github.com/semihbugrasezer/sigsieve/blob/5ea37b73ce7ed5dd33f3ac405c3ae4ad4da68751/docs/SECURITY_MODEL.md) |
-| Findings register | [`docs/FINDINGS.md`](https://github.com/semihbugrasezer/sigsieve/blob/5ea37b73ce7ed5dd33f3ac405c3ae4ad4da68751/docs/FINDINGS.md) |
-| End-to-end tests with a real `sshd` | [`tests/e2e_sshd.rs`](https://github.com/semihbugrasezer/sigsieve/blob/5ea37b73ce7ed5dd33f3ac405c3ae4ad4da68751/tests/e2e_sshd.rs) |
-| Fuzz targets | [`fuzz/fuzz_targets/`](https://github.com/semihbugrasezer/sigsieve/tree/5ea37b73ce7ed5dd33f3ac405c3ae4ad4da68751/fuzz/fuzz_targets) |
-| Test strategy | [`docs/TESTING.md`](https://github.com/semihbugrasezer/sigsieve/blob/5ea37b73ce7ed5dd33f3ac405c3ae4ad4da68751/docs/TESTING.md) |
-| CI matrix | [`.github/workflows/ci.yml`](https://github.com/semihbugrasezer/sigsieve/blob/5ea37b73ce7ed5dd33f3ac405c3ae4ad4da68751/.github/workflows/ci.yml) |
+| The only request dispatcher | [`src/proxy.rs`](https://github.com/semihbugrasezer/sigsieve/blob/71ae5e95e666eeb3cb1b94b25ba6b0b8571eca35/src/proxy.rs) |
+| Bounds-checked protocol parsing | [`src/protocol.rs`](https://github.com/semihbugrasezer/sigsieve/blob/71ae5e95e666eeb3cb1b94b25ba6b0b8571eca35/src/protocol.rs) |
+| Destination binding verification | [`src/binding.rs`](https://github.com/semihbugrasezer/sigsieve/blob/71ae5e95e666eeb3cb1b94b25ba6b0b8571eca35/src/binding.rs) |
+| All `unsafe` code, in one module | [`src/socket.rs`](https://github.com/semihbugrasezer/sigsieve/blob/71ae5e95e666eeb3cb1b94b25ba6b0b8571eca35/src/socket.rs) |
+| Threat model and security invariants | [`THREAT_MODEL.md`](https://github.com/semihbugrasezer/sigsieve/blob/71ae5e95e666eeb3cb1b94b25ba6b0b8571eca35/docs/THREAT_MODEL.md), [`SECURITY_MODEL.md`](https://github.com/semihbugrasezer/sigsieve/blob/71ae5e95e666eeb3cb1b94b25ba6b0b8571eca35/docs/SECURITY_MODEL.md) |
+| Findings register | [`docs/FINDINGS.md`](https://github.com/semihbugrasezer/sigsieve/blob/71ae5e95e666eeb3cb1b94b25ba6b0b8571eca35/docs/FINDINGS.md) |
+| End-to-end tests with a real `sshd` | [`tests/e2e_sshd.rs`](https://github.com/semihbugrasezer/sigsieve/blob/71ae5e95e666eeb3cb1b94b25ba6b0b8571eca35/tests/e2e_sshd.rs) |
+| Fuzz targets | [`fuzz/fuzz_targets/`](https://github.com/semihbugrasezer/sigsieve/tree/71ae5e95e666eeb3cb1b94b25ba6b0b8571eca35/fuzz/fuzz_targets) |
+| Test strategy | [`docs/TESTING.md`](https://github.com/semihbugrasezer/sigsieve/blob/71ae5e95e666eeb3cb1b94b25ba6b0b8571eca35/docs/TESTING.md) |
+| CI matrix | [`.github/workflows/ci.yml`](https://github.com/semihbugrasezer/sigsieve/blob/71ae5e95e666eeb3cb1b94b25ba6b0b8571eca35/.github/workflows/ci.yml) |
 
 ## What this project demonstrates
 
@@ -235,12 +237,12 @@ parsing treated as attack surface, and limitations published next to the feature
 
 ## Limitations
 
-- Experimental and not independently audited.
-- Real Secretive signing and destination binding were observed on an earlier alpha.2 candidate
-  with one P-256 key against two local SSH servers. Secretive/Touch ID behavior has **not** been
-  reverified for alpha.4; the earlier run did not record the Secretive version or full prompt counts.
-- A recorded-session replay limitation remains documented. macOS cross-user testing and an
-  independent external audit are not complete.
+- Not independently audited. The maintainer waived the external review gate for v1.0.0.
+- Real Secretive testing covers one configuration: Secretive 4.0.0 with one P-256 key and two local
+  SSH servers. The result for the v1.0.0 binary is maintainer-reported, with no published log.
+- Replay of a recorded session is bounded, not prevented. In binding mode each key can sign once per
+  session, so a cancelled Touch ID prompt means reconnecting.
+- Cross-user testing on macOS covers one hosted image, not other versions or real multi-user Macs.
 - Binding mode is unverified end-to-end against GitHub; GitLab.com and Bitbucket Cloud did not
   advertise hostbound authentication when measured (2026-10-27).
 - Binding mode forbids non-authentication signing such as `git commit -S`.
@@ -249,12 +251,12 @@ parsing treated as attack surface, and limitations published next to the feature
 
 ## Future directions
 
-- An external review before any non-experimental release.
+- An independent external review.
 - Broader hardware coverage (1Password, FIDO security keys) with recorded evidence.
-- Reverify Secretive and Touch ID behavior on the current release, and complete macOS cross-user testing.
+- Secretive tests on more versions, Intel Macs and the Homebrew-built binary.
 
 ## References
 
 - Repository: [github.com/semihbugrasezer/sigsieve](https://github.com/semihbugrasezer/sigsieve)
-- Release: [v0.1.0-alpha.4 (pre-release)](https://github.com/semihbugrasezer/sigsieve/releases/tag/v0.1.0-alpha.4)
+- Release: [v1.0.0](https://github.com/semihbugrasezer/sigsieve/releases/tag/v1.0.0)
 - Related research: [Threat-modelling SSH agent forwarding](/research/ssh-agent-forwarding-threat-model/)
