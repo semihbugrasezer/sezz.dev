@@ -5,7 +5,7 @@ order: 3
 featured: true
 disciplines: [Autonomous AI, Backend & Infrastructure, Security & Tools]
 stack: [Node.js, JSON-RPC / MCP, REST, HMAC-SHA256, node:test, semantic-release, GitHub Actions OIDC, React]
-status: Live product · npm seerxo 1.13.0
+status: Live product · npm seerxo 1.14.0
 problem: An Etsy listing has hard rules (≤140-character title, exactly 13 tags of ≤20 characters) and soft ones (lead with the main keywords). Sellers need drafts that respect the rules and an honest explanation of what is wrong with listings they already have — ideally inside the AI assistant they already use.
 repo: https://github.com/semihbugrasezer/seerxo
 site: https://seerxo.com
@@ -23,12 +23,12 @@ l10n:
     demonstrates: ["Birden çok istemci yüzeyi olan bir LLM ürünü yayına almak", "Abartılı iddiaları önleyen MCP araç tasarımı", "Üretimin yanında deterministik doğrulama"]
     summary: "Etsy ilanlarını taslak olarak hazırlayan, denetleyen ve iyileştiren canlı bir ürün. Tek hesap ve kredi havuzu; bir CLI, stdio MCP sunucusu, uzak MCP uç noktası, Claude Code skill'i ve web uygulamasının arkasında. Deterministik denetim, ücretli AI üretiminden ayrı tutulur."
     problem: "Bir Etsy ilanının katı kuralları (≤140 karakter başlık, ≤20 karakterlik tam 13 etiket) ve esnek kuralları (ana anahtar kelimelerle başlamak) vardır. Satıcıların bu kurallara uyan taslaklara ve mevcut ilanlarında neyin yanlış olduğuna dair dürüst bir açıklamaya ihtiyacı var — tercihen zaten kullandıkları AI asistanının içinde."
-    status: "Canlı ürün · npm seerxo 1.13.0"
+    status: "Canlı ürün · npm seerxo 1.14.0"
   de:
     demonstrates: ["Ein LLM-Produkt mit mehreren Client-Oberflächen ausliefern", "MCP-Tool-Design, das Übertreibungen verhindert", "Deterministische Validierung neben der Generierung"]
     summary: "Ein Live-Produkt, das Etsy-Listings entwirft, prüft und optimiert. Ein Konto und ein Guthaben hinter CLI, stdio-MCP-Server, Remote-MCP-Endpunkt, Claude-Code-Skill und Web-App – mit einer deterministischen Prüfung, die getrennt von der kostenpflichtigen KI-Generierung läuft."
     problem: "Ein Etsy-Listing hat harte Regeln (Titel ≤ 140 Zeichen, genau 13 Tags mit je ≤ 20 Zeichen) und weiche (mit den wichtigsten Keywords beginnen). Verkäufer brauchen Entwürfe, die diese Regeln einhalten, und eine ehrliche Erklärung, was an bestehenden Listings nicht stimmt – am besten direkt im KI-Assistenten, den sie ohnehin nutzen."
-    status: "Live-Produkt · npm seerxo 1.13.0"
+    status: "Live-Produkt · npm seerxo 1.14.0"
 ---
 
 ## Overview
