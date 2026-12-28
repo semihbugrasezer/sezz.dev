@@ -1,8 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-interface Props { project: CollectionEntry<'projects'>; index?: number; large?: boolean; brief?: boolean }
+interface Props { project: CollectionEntry<'projects'>; index?: number; large?: boolean; text?: string }
 import { getLang, t } from '../lib/i18n';
-const { project, index, large = false, brief = false } = Astro.props;
+const { project, index, large = false, text } = Astro.props;
 const lang = getLang(Astro.url);
 const s = t(lang);
 const p = { ...project.data, ...(lang === 'en' ? {} : project.data.l10n[lang]) };
@@ -14,8 +14,8 @@ const p = { ...project.data, ...(lang === 'en' ? {} : project.data.l10n[lang]) }
     <span class="status">{p.status}</span>
   </div>
   <h3><a href={`/projects/${project.id}/`}>{p.title}</a></h3>
-  <p class="summary">{p.summary}</p>
-  {large && !brief && (
+  <p class="summary">{text ?? p.summary}</p>
+  {large && (
     <div class="problem">
       <p class="eyebrow">{s.problem}</p>
       <p>{p.problem}</p>
@@ -28,7 +28,7 @@ const p = { ...project.data, ...(lang === 'en' ? {} : project.data.l10n[lang]) }
     </div>
   )}
   <ul class="chips" aria-label={s.technologies}>
-    {p.stack.slice(0, large && !brief ? 7 : 5).map((s) => <li class="chip">{s}</li>)}
+    {p.stack.slice(0, large ? 7 : 4).map((s) => <li class="chip">{s}</li>)}
   </ul>
   <div class="card-links meta">
     <a href={`/projects/${project.id}/`} hreflang={lang === 'en' ? undefined : 'en'}>

@@ -59,7 +59,7 @@ export const ui = {
     title: 'Semih Buğra Sezer — Software Engineer | Agentic AI & LLM Systems',
     tagline: 'Agent orchestration, secure developer tools, and reliable infrastructure.',
     description:
-      'Software engineer building Acthelm for agent orchestration, SigSieve for SSH-agent filtering, and Seerxo for AI-assisted Etsy workflows. Explore project architecture, source code and engineering notes.',
+      'Personal site of Semih Buğra Sezer, a software engineer in Istanbul. I build software that lets AI agents do real work: Acthelm, SigSieve and Seerxo. Projects, source code and notes.',
     nav: { ai: 'AI Engineering', projects: 'Projects', research: 'Research', writing: 'Writing', about: 'About', now: 'Now' },
     skip: 'Skip to content',
     home: 'home',
@@ -90,7 +90,7 @@ export const ui = {
     title: 'Semih Buğra Sezer — Software Engineer | Agentic AI & LLM Sistemleri',
     tagline: 'Ajan orkestrasyonu, güvenli geliştirici araçları ve güvenilir altyapı.',
     description:
-      'Ajan orkestrasyonu için Acthelm’i, SSH agent filtrelemesi için SigSieve’i ve AI destekli Etsy iş akışları için Seerxo’yu geliştiren yazılım mühendisi. Proje mimarileri, kaynak kod ve mühendislik notları.',
+      'İstanbul’da yaşayan yazılım mühendisi Semih Buğra Sezer’in kişisel sitesi. AI ajanlarının gerçek iş yapabildiği yazılımlar geliştiriyorum: Acthelm, SigSieve ve Seerxo. Projeler, kaynak kod ve notlar.',
     nav: { ai: 'AI Mühendisliği', projects: 'Projeler', research: 'Araştırma', writing: 'Yazılar', about: 'Hakkımda', now: 'Şimdi' },
     skip: 'İçeriğe geç',
     home: 'ana sayfa',
@@ -121,7 +121,7 @@ export const ui = {
     title: 'Semih Buğra Sezer — Software Engineer | Agentic AI & LLM-Systeme',
     tagline: 'Agenten-Orchestrierung, sichere Entwickler-Tools und zuverlässige Infrastruktur.',
     description:
-      'Software Engineer hinter Acthelm für Agenten-Orchestrierung, SigSieve für SSH-Agent-Filterung und Seerxo für KI-gestützte Etsy-Abläufe. Projektarchitektur, Quellcode und Engineering-Notizen.',
+      'Persönliche Website von Semih Buğra Sezer, Softwareentwickler in Istanbul. Ich entwickle Software, mit der KI-Agenten echte Arbeit erledigen: Acthelm, SigSieve und Seerxo. Projekte, Quellcode und Notizen.',
     nav: { ai: 'AI Engineering', projects: 'Projekte', research: 'Recherche', writing: 'Artikel', about: 'Über mich', now: 'Aktuell' },
     skip: 'Zum Inhalt springen',
     home: 'Startseite',
