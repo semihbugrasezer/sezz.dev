@@ -8,11 +8,13 @@ stack: [Python 3.12, FastAPI, PostgreSQL 18, SQLAlchemy 2, Alembic, Docker, syst
 status: V1 · in active development · runs for one company
 problem: Language models forget, improvise and can be talked into things. A company that lets agents work on its behalf needs state that outlives a conversation, a deterministic answer to "is there work?", and boundaries that hold even when a model behaves badly.
 repo: https://github.com/Seerxo/Acthelm
-measured: 2026-11-03
+measured: 2026-12-28
 facts:
   - PostgreSQL task state, atomic claims, checkpoints and crash recovery
-  - Stage C prepares independently reviewed fork PRs; it does not authorize merge or deploy
-  - Founder Desk, encrypted backups and a signed release gateway
+  - Stage C took three small changes from code to pull request unattended; I merged them
+  - It never merges or deploys on its own
+  - Goals, code tasks, results and incidents are handled in the Founder Desk
+  - Encrypted backups and a signed release gateway
   - Release risk is an allow-list; only docs/* is low-risk
   - No licence yet — source is public, all rights reserved
 demonstrates: ["Agent orchestration with persisted state", "Deterministic gates around model decisions", "Golden evals for unsupported claims and injection"]
@@ -135,7 +137,7 @@ Acthelm is developed with AI coding agents, and the repository makes that visibl
 - I use AI coding agents for implementation and review. Agent-generated changes still pass through
   independent review and explicit authorization; using agents does not delegate ownership of decisions.
 - The repository's own decision log records the decisions as the **founder's** (for example
-  `DEC-001` … `DEC-008`, and the 2026-10-07 decision not to loosen the coder container for Codex).
+  `DEC-001` … `DEC-009`, and the 2026-10-07 decision not to loosen the coder container for Codex).
   I am that founder: the recorded decisions, policies and boundaries are mine, and I operate the
   system.
 
@@ -145,25 +147,30 @@ Acthelm is developed with AI coding agents, and the repository makes that visibl
 | --- | --- | --- |
 | PostgreSQL + a polling container instead of a queue or scheduler product | Atomic claims and state live in one transactional store I already operate | 60 s latency; single host |
 | Subscription CLIs only; metered API keys are refused (`METERED_BLOCKED`) and stripped from the child environment | Hitting a quota means *waiting*, never silently paying | Throughput is bounded by subscription limits |
-| One coder (Claude), a different provider as reviewer (Codex) | Independent review of the exact diff fingerprint; Codex's own sandbox cannot start inside the hardened coder container, and loosening the container was rejected | Reviewer and coder are not interchangeable |
+| One coder (Claude), a different provider as reviewer (Codex) | Independent review of the exact diff fingerprint; Codex's own sandbox cannot start inside the hardened coder container, and loosening the container was rejected | When Codex's quota is used up, a separate Claude run may review instead; the records name it as a weaker check |
 | Release risk classified by an **allow-list** (`low_risk_paths` is `docs/*` only) | A deny-list protects file names, not behaviour | Almost every release needs the founder's signature |
 | No emergency bypass; rollback is a new reviewed revert commit | A bypass is the path an attacker or a confused agent would take | Slower incident response |
 | Tests are *tripwires, not boundaries* | The real boundaries are the host verifier, signed policy and credential separation | Tests alone prove nothing about security |
 
-Decisions are recorded in the repository as `DEC-001` … `DEC-008`. One example: development and CI
+Decisions are recorded in the repository as `DEC-001` … `DEC-009`. One example: development and CI
 moved to a public repository with GitHub-hosted runners after private self-hosted CI caused
 queueing problems.
 
 ## Security and reliability
 
 - **Staged autonomy.** Stage A (observe) is on; Stage B (low-risk, no-tool tasks) is opt-in;
-  Stage C (isolated engineering) is off until enabled per task; Stage D (production workflows)
+  Stage C (isolated engineering) is off by default and needs a founder authorization, for one task
+  or for at most 7 days, 3 runs a day and named files; Stage D (production workflows)
   is not enabled.
 - **Human identity.** Only a verified Cloudflare Access assertion counts as the founder. API
   tokens and operators cannot approve on the founder's behalf, and verification fails closed.
-- **Exact-diff publication.** Stage C produces a tested diff fingerprint; a different provider
-  must approve exactly that fingerprint; a pull request is opened only if the commit equals base
-  plus the approved diff. Nothing in this path merges or deploys.
+- **Exact-diff publication.** Stage C produces a tested diff fingerprint; an independent
+  reviewer must approve exactly that fingerprint; a pull request is opened only if the commit equals
+  base plus the approved diff.
+- **Privacy gate before every push.** The commits are scanned for credentials and for text from the
+  task that should stay private. If the scan cannot finish, nothing is published.
+- **Merges stay mine.** I merge on GitHub or, through an optional merge host that is off by default,
+  authorise one exact commit in the Desk. Agents cannot merge, and nothing in Stage C deploys.
 - **CI hardening.** GitHub-hosted runners only, `contents: read` permissions, actions pinned to
   commit SHAs, `persist-credentials: false`, no secrets — enforced by tests. Secret scanning,
   dependency scanning, workflow linting and IaC scanning run as separate workflows.
@@ -209,21 +216,23 @@ verification of a running deployment.
 
 ## Engineering evidence
 
-Source links below point at commit `b8b7e77` (3 November 2026).
+Source links below point at commit `71bd5d3` (27 December 2026).
 
 | What | Where |
 | --- | --- |
-| Deterministic work detection | [`app/business_reconciler.py`](https://github.com/Seerxo/Acthelm/blob/b8b7e770c4508f2e2f9f86f08bb43b6e82528b16/app/business_reconciler.py) |
-| Atomic task claims, retries, checkpoints | [`app/worker.py`](https://github.com/Seerxo/Acthelm/blob/b8b7e770c4508f2e2f9f86f08bb43b6e82528b16/app/worker.py) |
-| Open-work deduplication in the database | [`b8e41d0c7a52_open_work_unique_indexes.py`](https://github.com/Seerxo/Acthelm/blob/b8b7e770c4508f2e2f9f86f08bb43b6e82528b16/migrations/versions/b8e41d0c7a52_open_work_unique_indexes.py) |
-| Provider health states, metered-key refusal | [`app/providers.py`](https://github.com/Seerxo/Acthelm/blob/b8b7e770c4508f2e2f9f86f08bb43b6e82528b16/app/providers.py) |
-| Exact-diff review and publication | [`app/stage_c_runner.py`](https://github.com/Seerxo/Acthelm/blob/b8b7e770c4508f2e2f9f86f08bb43b6e82528b16/app/stage_c_runner.py) |
-| Host-side release verifier and ledger | [`app/release_host.py`](https://github.com/Seerxo/Acthelm/blob/b8b7e770c4508f2e2f9f86f08bb43b6e82528b16/app/release_host.py) |
-| Golden evals: unsupported claims, injection | [`evals/test_supervisor_evals.py`](https://github.com/Seerxo/Acthelm/blob/b8b7e770c4508f2e2f9f86f08bb43b6e82528b16/evals/test_supervisor_evals.py), [`evals/test_trust_evals.py`](https://github.com/Seerxo/Acthelm/blob/b8b7e770c4508f2e2f9f86f08bb43b6e82528b16/evals/test_trust_evals.py) |
-| Crash-recovery tests on PostgreSQL | [`tests/test_worker_crash_recovery_postgres.py`](https://github.com/Seerxo/Acthelm/blob/b8b7e770c4508f2e2f9f86f08bb43b6e82528b16/tests/test_worker_crash_recovery_postgres.py) |
-| Threat model and release gateway | [`THREAT_MODEL.md`](https://github.com/Seerxo/Acthelm/blob/b8b7e770c4508f2e2f9f86f08bb43b6e82528b16/docs/security/THREAT_MODEL.md), [`RELEASE_GATEWAY.md`](https://github.com/Seerxo/Acthelm/blob/b8b7e770c4508f2e2f9f86f08bb43b6e82528b16/docs/security/RELEASE_GATEWAY.md) |
-| Decision log | [`docs/operations/DECISIONS.md`](https://github.com/Seerxo/Acthelm/blob/b8b7e770c4508f2e2f9f86f08bb43b6e82528b16/docs/operations/DECISIONS.md) |
-| CI definition | [`.github/workflows/python-tests.yml`](https://github.com/Seerxo/Acthelm/blob/b8b7e770c4508f2e2f9f86f08bb43b6e82528b16/.github/workflows/python-tests.yml) |
+| Deterministic work detection | [`app/business_reconciler.py`](https://github.com/Seerxo/Acthelm/blob/71bd5d3598aa5ffe4c8ec541e83b6ef66cbb0a73/app/business_reconciler.py) |
+| Atomic task claims, retries, checkpoints | [`app/worker.py`](https://github.com/Seerxo/Acthelm/blob/71bd5d3598aa5ffe4c8ec541e83b6ef66cbb0a73/app/worker.py) |
+| Open-work deduplication in the database | [`b8e41d0c7a52_open_work_unique_indexes.py`](https://github.com/Seerxo/Acthelm/blob/71bd5d3598aa5ffe4c8ec541e83b6ef66cbb0a73/migrations/versions/b8e41d0c7a52_open_work_unique_indexes.py) |
+| Provider health states, metered-key refusal | [`app/providers.py`](https://github.com/Seerxo/Acthelm/blob/71bd5d3598aa5ffe4c8ec541e83b6ef66cbb0a73/app/providers.py) |
+| Exact-diff review and publication | [`app/stage_c_runner.py`](https://github.com/Seerxo/Acthelm/blob/71bd5d3598aa5ffe4c8ec541e83b6ef66cbb0a73/app/stage_c_runner.py) |
+| Scan before anything is pushed | [`tests/test_stage_c_privacy_gate.py`](https://github.com/Seerxo/Acthelm/blob/71bd5d3598aa5ffe4c8ec541e83b6ef66cbb0a73/tests/test_stage_c_privacy_gate.py) |
+| Merge host for one authorised commit | [`app/stage_c_merge_host.py`](https://github.com/Seerxo/Acthelm/blob/71bd5d3598aa5ffe4c8ec541e83b6ef66cbb0a73/app/stage_c_merge_host.py) |
+| Host-side release verifier and ledger | [`app/release_host.py`](https://github.com/Seerxo/Acthelm/blob/71bd5d3598aa5ffe4c8ec541e83b6ef66cbb0a73/app/release_host.py) |
+| Golden evals: unsupported claims, injection | [`evals/test_supervisor_evals.py`](https://github.com/Seerxo/Acthelm/blob/71bd5d3598aa5ffe4c8ec541e83b6ef66cbb0a73/evals/test_supervisor_evals.py), [`evals/test_trust_evals.py`](https://github.com/Seerxo/Acthelm/blob/71bd5d3598aa5ffe4c8ec541e83b6ef66cbb0a73/evals/test_trust_evals.py) |
+| Crash-recovery tests on PostgreSQL | [`tests/test_worker_crash_recovery_postgres.py`](https://github.com/Seerxo/Acthelm/blob/71bd5d3598aa5ffe4c8ec541e83b6ef66cbb0a73/tests/test_worker_crash_recovery_postgres.py) |
+| Threat model and release gateway | [`THREAT_MODEL.md`](https://github.com/Seerxo/Acthelm/blob/71bd5d3598aa5ffe4c8ec541e83b6ef66cbb0a73/docs/security/THREAT_MODEL.md), [`RELEASE_GATEWAY.md`](https://github.com/Seerxo/Acthelm/blob/71bd5d3598aa5ffe4c8ec541e83b6ef66cbb0a73/docs/security/RELEASE_GATEWAY.md) |
+| Decision log | [`docs/operations/DECISIONS.md`](https://github.com/Seerxo/Acthelm/blob/71bd5d3598aa5ffe4c8ec541e83b6ef66cbb0a73/docs/operations/DECISIONS.md) |
+| CI definition | [`.github/workflows/python-tests.yml`](https://github.com/Seerxo/Acthelm/blob/71bd5d3598aa5ffe4c8ec541e83b6ef66cbb0a73/.github/workflows/python-tests.yml) |
 
 ## What this project demonstrates about my AI engineering skills
 
@@ -233,8 +242,8 @@ Source links below point at commit `b8b7e77` (3 November 2026).
   release risk and approval identity are deterministic code, not prompts.
 - **Tool-use and execution boundaries.** Model CLIs run without database or GitHub credentials;
   code changes happen in fixed container profiles the worker cannot modify.
-- **Independent review.** A different provider must approve the exact diff fingerprint before
-  anything is published.
+- **Independent review.** A reviewer that did not write the code, normally from a different
+  provider, must approve the exact diff fingerprint before anything is published.
 - **Evaluating agent output, not just generating it.** Golden scenarios check that unsupported
   "done" claims, malformed results and injected instructions are rejected.
 - **Failure handling.** Bounded retries, loop detection, stale-run recovery and checkpoints at the
@@ -244,6 +253,10 @@ Source links below point at commit `b8b7e77` (3 November 2026).
 
 - The API, worker, reconciler, Desk, backups and release gateway run in production for one company
   (per the project README).
+- Three changes went from code to pull request without a person in between, passed offline tests,
+  review and CI, and were then merged by me:
+  [#61](https://github.com/Seerxo/Acthelm/pull/61), [#62](https://github.com/Seerxo/Acthelm/pull/62)
+  and [#72](https://github.com/Seerxo/Acthelm/pull/72), on 4 and 6 November 2026.
 - The full design — threat model, release gateway, approval identity, decisions — is documented in
   the public repository and can be checked against the code.
 
@@ -253,8 +266,8 @@ Source links below point at commit `b8b7e77` (3 November 2026).
   see the [planned evaluation harness](/ai-engineering/#evaluation).
 - Single host, single company; no horizontal scaling.
 - No automatic merge. Stage D is not enabled. Unattended code changes are off by default.
-- The README reports an **attended** Stage C pilot. It does not establish a verified unattended
-  deployment; Stage C remains off until enabled per task.
+- The three unattended changes only added tests, on a short list of low-risk files. They do not show
+  that agents can handle larger work alone.
 - The public repository starts at an initial public-release commit (October 2026); earlier history
   is in a private repository. There are no tagged releases.
 - No licence has been chosen; the source is public to read but all rights are reserved.
@@ -262,7 +275,7 @@ Source links below point at commit `b8b7e77` (3 November 2026).
 
 ## Future directions
 
-- A real unattended Stage C pilot with recorded evidence before widening scope.
+- Unattended runs on more than test files, with recorded evidence, before widening the scope.
 - Verified cutover of release duties from the private repository to the public one, under a signed
   procedure.
 - Choosing a licence to define reuse and distribution rights.
