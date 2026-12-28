@@ -182,9 +182,11 @@ All links point at commit `93a3447`.
 ## Results and evidence
 
 - Live at [seerxo.com](https://seerxo.com); the API health endpoint responded on 2026-12-28.
-- In the evaluation of 2026-12-28, Etsy had a search suggestion for all 75 tags in a sample from 15
-  listings, up from 73 before the check was added. It shows that buyers type these phrases, not that
-  a listing ranks or sells better.
+- In the evaluation of 2026-12-28, with the same 12 products and the same model, Etsy had a search
+  suggestion for all 156 tags, up from 151 before the check was added. The check uses the same source
+  as this measurement, and it does not show that a listing ranks or sells better
+  ([how I measured it](/tags-that-sounded-right/)). An earlier version of this page said 73
+  and 75 of 75; the older sample mixed two models.
 - 39 GitHub releases, 41 npm versions, 31 GitHub stars and 8 forks (measured 2026-12-28).
 
 I do not publish user, revenue or conversion figures here. Stars and download counts are not user
