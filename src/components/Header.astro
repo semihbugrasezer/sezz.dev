@@ -122,4 +122,11 @@ const englishOnly = !isTranslated(here);
     nav ul { gap: 0; }
     nav a { padding: 0.55rem 0.6rem; white-space: nowrap; }
   }
+  /* Phones: show every item instead of cutting the last ones off. */
+  @media (max-width: 36rem) {
+    .site-header { position: static; }
+    nav { overflow-x: visible; padding-bottom: var(--s-1); }
+    nav ul { flex-wrap: wrap; margin-left: -0.6rem; }
+    nav a { padding-block: 0.4rem; }
+  }
 </style>
