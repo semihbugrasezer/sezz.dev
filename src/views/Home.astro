@@ -33,7 +33,7 @@ const latest = [...research, ...articles].sort((a, b) => +b.date - +a.date).slic
 
 const copy = {
   en: {
-    intro: 'I build agent systems, AI applications and developer tools. Acthelm coordinates AI agents around persistent company state and human approval. SigSieve filters SSH agent forwarding while keeping private keys in your existing agent. Seerxo brings Etsy listing audits and AI-assisted workflows to CLI and MCP clients.',
+    intro: 'I build agent systems, AI applications and developer tools. Acthelm coordinates AI agents around persistent company state and human approval. SigSieve filters SSH agent forwarding while keeping private keys in your existing agent. Seerxo writes and checks Etsy listings on the web, in Claude and on the command line.',
     ctaAi: 'Explore AI engineering', ctaProjects: 'View projects', ctaContact: 'Contact me',
     glance: 'Profile at a glance',
     glanceRows: [
@@ -55,7 +55,7 @@ const copy = {
     contactAll: 'All contact options',
   },
   tr: {
-    intro: 'Ajan sistemleri, AI uygulamaları ve geliştirici araçları geliştiriyorum. Acthelm, AI ajanlarını kalıcı şirket verisi ve insan onayı etrafında koordine ediyor. SigSieve, özel anahtarları mevcut agent’ınızda tutarak SSH agent yönlendirmesini filtreliyor. Seerxo, Etsy ilan denetimini ve AI destekli iş akışlarını CLI ve MCP istemcilerine taşıyor.',
+    intro: 'Ajan sistemleri, AI uygulamaları ve geliştirici araçları geliştiriyorum. Acthelm, AI ajanlarını kalıcı şirket verisi ve insan onayı etrafında koordine ediyor. SigSieve, özel anahtarları mevcut agent’ınızda tutarak SSH agent yönlendirmesini filtreliyor. Seerxo, Etsy ilanlarını web’de, Claude’da ve komut satırında yazıyor ve kontrol ediyor.',
     ctaAi: 'AI mühendisliğini incele', ctaProjects: 'Projeleri gör', ctaContact: 'İletişime geç',
     glance: 'Kısaca profil',
     glanceRows: [
@@ -77,7 +77,7 @@ const copy = {
     contactAll: 'Tüm iletişim seçenekleri',
   },
   de: {
-    intro: 'Ich entwickle Agentensysteme, KI-Anwendungen und Entwickler-Tools. Acthelm koordiniert KI-Agenten mit persistentem Unternehmenszustand und menschlicher Freigabe. SigSieve filtert die SSH-Agent-Weiterleitung; private Schlüssel bleiben im vorhandenen Agent. Seerxo bringt Etsy-Listing-Prüfungen und KI-gestützte Abläufe in CLI- und MCP-Clients.',
+    intro: 'Ich entwickle Agentensysteme, KI-Anwendungen und Entwickler-Tools. Acthelm koordiniert KI-Agenten mit persistentem Unternehmenszustand und menschlicher Freigabe. SigSieve filtert die SSH-Agent-Weiterleitung; private Schlüssel bleiben im vorhandenen Agent. Seerxo schreibt und prüft Etsy-Listings im Web, in Claude und auf der Kommandozeile.',
     ctaAi: 'AI Engineering ansehen', ctaProjects: 'Projekte ansehen', ctaContact: 'Kontakt aufnehmen',
     glance: 'Profil auf einen Blick',
     glanceRows: [
@@ -146,7 +146,7 @@ const c = copy[lang];
         <p>{c.workBody}</p>
       </div>
       <div class="featured">
-        {featured.map((p, i) => <ProjectCard project={p} index={i + 1} large />)}
+        {featured.map((p, i) => <ProjectCard project={p} index={i + 1} large brief />)}
       </div>
       <p class="more-link"><a href={L('/ai-engineering/')}>{c.workMoreAi}</a> · <a href={L('/projects/')}>{c.workMoreAll}</a></p>
     </div>

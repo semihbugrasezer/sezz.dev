@@ -1,40 +1,40 @@
 ---
 title: Seerxo
-summary: A live product that drafts, audits and optimises Etsy listings. One account and credit pool behind a CLI, a stdio MCP server, a remote MCP endpoint, a Claude Code skill and a web app — with a deterministic audit kept separate from metered AI generation.
+summary: A live product that writes, checks and improves Etsy listings, on the web, in Claude and on the command line. An AI model writes; fixed rules check the result, and tags are compared with what Etsy suggests to buyers.
 order: 3
 featured: true
 disciplines: [Autonomous AI, Backend & Infrastructure, Security & Tools]
 stack: [Node.js, JSON-RPC / MCP, REST, HMAC-SHA256, node:test, semantic-release, GitHub Actions OIDC, React]
-status: Live product · npm seerxo 1.14.0
-problem: An Etsy listing has hard rules (≤140-character title, exactly 13 tags of ≤20 characters) and soft ones (lead with the main keywords). Sellers need drafts that respect the rules and an honest explanation of what is wrong with listings they already have — ideally inside the AI assistant they already use.
+status: Live product · web, MCP and npm
+problem: An Etsy listing has hard rules (≤140-character title, exactly 13 tags of ≤20 characters) and soft ones (lead with the main keywords). Sellers need drafts that respect the rules and an honest explanation of what is wrong with listings they already have, ideally inside the AI assistant they already use.
 repo: https://github.com/semihbugrasezer/seerxo
 site: https://seerxo.com
 package: { name: seerxo, url: 'https://www.npmjs.com/package/seerxo' }
-measured: 2026-10-31
+measured: 2026-12-28
 facts:
-  - 30 GitHub releases; 33 npm versions
+  - 39 GitHub releases; 41 npm versions
   - 5 MCP tools, 2 runtime dependencies
-  - 103 test cases, CI on Node 18 / 20 / 22
-  - 185 commits since Nov 2025; one outside contributor
-  - 28 GitHub stars (not a user count)
-demonstrates: ["Shipping an LLM product with several client surfaces", "MCP tool design that prevents overclaiming", "Deterministic validation beside generation"]
+  - 128 test cases, CI on Node 18 / 20 / 22
+  - 215 commits since Nov 2025; one outside contributor
+  - 31 GitHub stars (not a user count)
+demonstrates: ["Shipping an LLM product with several client surfaces", "MCP tool design that prevents overclaiming", "Checking model output against real data"]
 l10n:
   tr:
-    demonstrates: ["Birden çok istemci yüzeyi olan bir LLM ürünü yayına almak", "Abartılı iddiaları önleyen MCP araç tasarımı", "Üretimin yanında deterministik doğrulama"]
-    summary: "Etsy ilanlarını taslak olarak hazırlayan, denetleyen ve iyileştiren canlı bir ürün. Tek hesap ve kredi havuzu; bir CLI, stdio MCP sunucusu, uzak MCP uç noktası, Claude Code skill'i ve web uygulamasının arkasında. Deterministik denetim, ücretli AI üretiminden ayrı tutulur."
+    demonstrates: ["Birden çok istemci yüzeyi olan bir LLM ürünü yayına almak", "Abartılı iddiaları önleyen MCP araç tasarımı", "Model çıktısını gerçek veriyle kontrol etmek"]
+    summary: "Etsy ilanlarını web'de, Claude'da ve komut satırında yazan, kontrol eden ve iyileştiren canlı bir ürün. Metni AI modeli yazar; sonucu sabit kurallar kontrol eder, etiketler Etsy'nin alıcılara önerdiği aramalarla karşılaştırılır."
     problem: "Bir Etsy ilanının katı kuralları (≤140 karakter başlık, ≤20 karakterlik tam 13 etiket) ve esnek kuralları (ana anahtar kelimelerle başlamak) vardır. Satıcıların bu kurallara uyan taslaklara ve mevcut ilanlarında neyin yanlış olduğuna dair dürüst bir açıklamaya ihtiyacı var — tercihen zaten kullandıkları AI asistanının içinde."
-    status: "Canlı ürün · npm seerxo 1.14.0"
+    status: "Canlı ürün · web, MCP ve npm"
   de:
-    demonstrates: ["Ein LLM-Produkt mit mehreren Client-Oberflächen ausliefern", "MCP-Tool-Design, das Übertreibungen verhindert", "Deterministische Validierung neben der Generierung"]
-    summary: "Ein Live-Produkt, das Etsy-Listings entwirft, prüft und optimiert. Ein Konto und ein Guthaben hinter CLI, stdio-MCP-Server, Remote-MCP-Endpunkt, Claude-Code-Skill und Web-App – mit einer deterministischen Prüfung, die getrennt von der kostenpflichtigen KI-Generierung läuft."
+    demonstrates: ["Ein LLM-Produkt mit mehreren Client-Oberflächen ausliefern", "MCP-Tool-Design, das Übertreibungen verhindert", "Modellausgaben mit echten Daten prüfen"]
+    summary: "Ein Live-Produkt, das Etsy-Listings im Web, in Claude und auf der Kommandozeile schreibt, prüft und verbessert. Ein KI-Modell schreibt; feste Regeln prüfen das Ergebnis, und Tags werden mit den Suchvorschlägen verglichen, die Etsy Käufern zeigt."
     problem: "Ein Etsy-Listing hat harte Regeln (Titel ≤ 140 Zeichen, genau 13 Tags mit je ≤ 20 Zeichen) und weiche (mit den wichtigsten Keywords beginnen). Verkäufer brauchen Entwürfe, die diese Regeln einhalten, und eine ehrliche Erklärung, was an bestehenden Listings nicht stimmt – am besten direkt im KI-Assistenten, den sie ohnehin nutzen."
-    status: "Live-Produkt · npm seerxo 1.14.0"
+    status: "Live-Produkt · Web, MCP und npm"
 ---
 
 ## Overview
 
-Seerxo helps Etsy sellers write listings. Describe a product and it drafts a full listing — title,
-A/B title variants, description, 13 tags and Etsy attributes. Give it an existing listing and it
+Seerxo helps Etsy sellers write listings. Describe a product and it drafts a full listing: title,
+alternative titles, description, 13 tags and Etsy attributes. Give it an existing listing and it
 scores it, explains each finding, rewrites it, or suggests keywords.
 
 The same account and credit pool is reachable from several surfaces: a terminal CLI, a local MCP
@@ -90,7 +90,8 @@ for scripting.
 `io.github.semihbugrasezer/seerxo`, so hosts can connect without installing anything.
 
 **Claude Code skill.** Uses the MCP tools when they are connected and falls back to the CLI
-otherwise. It instructs the agent not to hand-write listings or invent metrics.
+otherwise. It asks for missing product facts before it spends a credit, compares the result with
+them, and instructs the agent not to hand-write listings or invent metrics.
 
 **Versioned API.** The client calls `/v1/generate`, `/v1/analyze`, `/v1/optimize` and
 `/v1/keywords`. The backend owns business rules, quota and persistence; clients never hold
@@ -108,6 +109,11 @@ model-provider keys.
 - **stdout is a contract.** While serving MCP, logs go to stderr only. CLI output, tool schemas
   and exit codes are treated as compatibility contracts; deprecated fields such as `seoScore` are
   kept as aliases.
+- **The model proposes, code decides.** A model invents tags that sound right and that nobody
+  types, such as "canine neckwear". Before writing, the backend gives it Etsy's search suggestions
+  for the item. Afterwards every tag is looked up: one without a suggestion only fills a slot that
+  would stay empty, and one that claims something the seller did not say, such as "organic", is
+  dropped. If Etsy does not answer in 1.5 seconds, the listing is written without this data.
 - **Deterministic audit, metered generation.** `analyze` is rule-based, returns versioned rule IDs
   with a severity and a fix for each finding, and is unlimited on the free tier. Its schema carries
   a `limitations` field and states that the 0–100 score is *not a rank or sales prediction*, so
@@ -123,35 +129,39 @@ model-provider keys.
 
 ## How it was built — my role
 
-- The public repository has 185 commits since 2025-11-29. 106 are authored by me; the rest come
+- The public repository has 215 commits since 2025-11-29. 122 are authored by me; the rest come
   from release automation, Dependabot, the Jules bot (16), one outside contributor and one
   `seerxo-agent` commit.
-- 26 commits carry a Claude co-author trailer. AI assistants help with implementation; product
+- 56 commits carry a Claude co-author trailer. AI assistants help with implementation; product
   direction, the public contracts and releases are mine. A trailer means *co-authored*, not
   *written entirely by a model*.
 - The backend and web app are private, so only the client side can be checked here.
 
 ## Testing and validation
 
-`node --test` with `esmock`: 103 test cases in 18 files (static count), including an end-to-end
+`node --test` with `esmock`: 128 test cases in 20 files, including an end-to-end
 test of the stdio MCP server and fixed HMAC signature fixtures. CI runs tests, syntax checks and a
 package-contents check on Node 18, 20 and 22.
+
+The backend has its own check for listing quality. It writes listings for 15 fixed products with the
+real model and reports claims the seller did not make, filler phrases, tags without an Etsy
+suggestion, time and cost. I compare prompts and models with it before a change goes live.
 
 Releases are automated: semantic-release publishes to npm and GitHub Releases on every merge to
 `main`, then updates the MCP Registry entry through GitHub OIDC with no long-lived secret.
 
 ## Engineering evidence
 
-All links point at commit `8c52984`.
+All links point at commit `93a3447`.
 
 | What | Where |
 | --- | --- |
-| MCP tool schemas, including `limitations` and score caveats | [`src/mcp/tools.js`](https://github.com/semihbugrasezer/seerxo/blob/8c529841efc37ebb999500bd1b7e5bbfaba9e985/src/mcp/tools.js) |
-| Hand-written stdio JSON-RPC server, HMAC signing, no-retry policy | [`mcp-server.js`](https://github.com/semihbugrasezer/seerxo/blob/8c529841efc37ebb999500bd1b7e5bbfaba9e985/mcp-server.js) |
-| End-to-end test of the stdio MCP server | [`tests/stdio-mcp.test.js`](https://github.com/semihbugrasezer/seerxo/blob/8c529841efc37ebb999500bd1b7e5bbfaba9e985/tests/stdio-mcp.test.js) |
-| Agent skill that forbids invented metrics | [`skills/seerxo-etsy-seo/SKILL.md`](https://github.com/semihbugrasezer/seerxo/blob/8c529841efc37ebb999500bd1b7e5bbfaba9e985/skills/seerxo-etsy-seo/SKILL.md) |
-| Contract rules for contributors and agents | [`AGENTS.md`](https://github.com/semihbugrasezer/seerxo/blob/8c529841efc37ebb999500bd1b7e5bbfaba9e985/AGENTS.md) |
-| CI matrix and automated releases | [`ci.yml`](https://github.com/semihbugrasezer/seerxo/blob/8c529841efc37ebb999500bd1b7e5bbfaba9e985/.github/workflows/ci.yml), [`release.yml`](https://github.com/semihbugrasezer/seerxo/blob/8c529841efc37ebb999500bd1b7e5bbfaba9e985/.github/workflows/release.yml) |
+| MCP tool schemas, including `limitations` and score caveats | [`src/mcp/tools.js`](https://github.com/semihbugrasezer/seerxo/blob/93a3447a6e21677d84e60d194b759e093cf1d2ba/src/mcp/tools.js) |
+| Hand-written stdio JSON-RPC server, HMAC signing, no-retry policy | [`mcp-server.js`](https://github.com/semihbugrasezer/seerxo/blob/93a3447a6e21677d84e60d194b759e093cf1d2ba/mcp-server.js) |
+| End-to-end test of the stdio MCP server | [`tests/stdio-mcp.test.js`](https://github.com/semihbugrasezer/seerxo/blob/93a3447a6e21677d84e60d194b759e093cf1d2ba/tests/stdio-mcp.test.js) |
+| Agent skill that asks for facts and forbids invented metrics | [`skills/seerxo-etsy-seo/SKILL.md`](https://github.com/semihbugrasezer/seerxo/blob/93a3447a6e21677d84e60d194b759e093cf1d2ba/skills/seerxo-etsy-seo/SKILL.md) |
+| Contract rules for contributors and agents | [`AGENTS.md`](https://github.com/semihbugrasezer/seerxo/blob/93a3447a6e21677d84e60d194b759e093cf1d2ba/AGENTS.md) |
+| CI matrix and automated releases | [`ci.yml`](https://github.com/semihbugrasezer/seerxo/blob/93a3447a6e21677d84e60d194b759e093cf1d2ba/.github/workflows/ci.yml), [`release.yml`](https://github.com/semihbugrasezer/seerxo/blob/93a3447a6e21677d84e60d194b759e093cf1d2ba/.github/workflows/release.yml) |
 | Published releases | [GitHub Releases](https://github.com/semihbugrasezer/seerxo/releases), [npm](https://www.npmjs.com/package/seerxo) |
 
 ## What this project demonstrates about my AI engineering skills
@@ -160,6 +170,8 @@ All links point at commit `8c52984`.
   and one credit pool, and automated releases to npm and the MCP Registry.
 - **Designing tools for agents.** Tool schemas carry explicit `limitations` and state that the score
   is *not a rank or sales prediction*, so an agent relaying results cannot overclaim.
+- **Checking model output.** Fixed rules, the seller's own words and Etsy's search suggestions decide
+  what is kept, and a repeatable evaluation compares prompts and models.
 - **Deterministic validation next to generation.** The rule-based audit is free and explainable;
   generation is metered and kept separate.
 - **API contracts.** Versioned endpoints, signed requests, stdout treated as a protocol, and
@@ -169,8 +181,11 @@ All links point at commit `8c52984`.
 
 ## Results and evidence
 
-- Live at [seerxo.com](https://seerxo.com); the API health endpoint responded on 2026-10-31.
-- 30 GitHub releases, 33 npm versions, 28 GitHub stars and 7 forks (measured 2026-10-31).
+- Live at [seerxo.com](https://seerxo.com); the API health endpoint responded on 2026-12-28.
+- In the evaluation of 2026-12-28, Etsy had a search suggestion for all 75 tags in a sample from 15
+  listings, up from 73 before the check was added. It shows that buyers type these phrases, not that
+  a listing ranks or sells better.
+- 39 GitHub releases, 41 npm versions, 31 GitHub stars and 8 forks (measured 2026-12-28).
 
 I do not publish user, revenue or conversion figures here. Stars and download counts are not user
 counts.
@@ -178,12 +193,13 @@ counts.
 ## Limitations
 
 - The backend and web frontend are closed source; only the client is open.
-- The most recent weekly OSV-Scanner run (2026-10-26) failed and needs attention.
+- The effect on Etsy traffic and sales has not been measured.
 - The committed `server.json` lags the published version; CI rewrites it only at release time.
 
 ## Future directions
 
-- Fix the failing dependency-scan run and keep the registry manifest in sync with releases.
+- Measure views and visits of real listings before and after a rewrite.
+- Keep the registry manifest in sync with releases.
 - Extend the deterministic audit with more versioned rules before adding more generation.
 
 ## References
